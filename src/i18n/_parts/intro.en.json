@@ -2,7 +2,7 @@
   "hero.eyebrow": "Built for construction cost estimating teams",
   "hero.h1l1": "You've priced similar work before.",
   "hero.h1l2": "Why does estimating still take so much time?",
-  "hero.lede": "Gradvera is construction cost estimating software for contractors who bid regularly. It reuses the prices in your past Excel bills of quantities and shows which items still need a pricing review before the offer goes out.",
+  "hero.lede": "Gradvera is cost estimating software for construction contractors who bid regularly. It draws on prices from your past bills of quantities in Excel and flags items to review before you submit a bid.",
   "hero.cta": "See how Gradvera simplifies estimating",
   "hero.blueprintAlt": "Wireframe blueprint of a building being estimated by Gradvera",
   "hero.scrollCue": "Scroll",
@@ -39,19 +39,19 @@
   ],
 
   "who.eyebrow": "Who it is for",
-  "who.h2": "For teams that bid often and keep their history in",
+  "who.h2": "For teams that bid regularly and keep past estimates in",
   "who.h2em": "Excel",
-  "who.p": "Gradvera is built for construction companies with recurring tender and bid work and an archive of past estimates. It helps estimators, heads of estimating, commercial managers and directors price new work from what the company already knows.",
+  "who.p": "Gradvera is built for construction companies that bid regularly and keep an archive of past estimates. It helps estimators, heads of estimating, commercial managers and directors price new work using data from past projects.",
   "who.fit.title": "A good fit",
   "who.fit.items": [
-    "You price tenders, bids or cost estimates regularly",
-    "Your past bills of quantities are kept mainly in Excel",
-    "You have around 100 or more past estimates to build on"
+    "You regularly prepare tenders, bids or cost estimates",
+    "You keep most of your past bills of quantities in Excel",
+    "You have about 100 or more past estimates to draw on"
   ],
   "who.notfit.title": "Probably not a fit",
   "who.notfit.items": [
-    "You estimate only occasionally",
-    "Your past estimates exist only as PDFs or scans — Excel is the supported input today",
+    "You prepare estimates only occasionally",
+    "Your past estimates are all PDFs or scans. Gradvera currently accepts only Excel files.",
     "You want a ready-made template, a cost calculator or an instant sign-up"
   ],
 

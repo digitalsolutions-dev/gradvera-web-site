@@ -438,7 +438,7 @@
     },
     {
       "q": "Kome je Gradvera namijenjena?",
-      "a": "Kalkulantima, voditeljima kalkulacija i komercijalnim voditeljima u građevinskim tvrtkama koji redovito pripremaju ponude na temelju troškovnika. Najviše koristi donosi tvrtkama koje već imaju arhivu dovršenih projekata iz koje mogu crpiti cijene."
+      "a": "Gradvera je namijenjena kalkulantima, voditeljima kalkulacija i voditeljima komercijale u građevinskim tvrtkama koje redovito pripremaju ponude prema troškovnicima. Najkorisnija je tvrtkama koje se mogu osloniti na cijene iz arhive dovršenih projekata."
     },
     {
       "q": "Koliko traje uvođenje?",
@@ -467,30 +467,30 @@
   "hero.hud.confidence": "{pct} % pouzdanosti",
   "hero.hud.label": "Gradvera · primjer troškovnika",
   "hero.hud.ready": "Troškovnik spreman",
-  "hero.lede": "Gradvera je softver za građevinske kalkulacije namijenjen izvođačima koji redovito pripremaju ponude. Koristi cijene iz vaših povijesnih troškovnika u Excelu i pokazuje koje stavke prije slanja ponude još treba cjenovno provjeriti.",
+  "hero.lede": "Gradvera je softver za građevinske kalkulacije, razvijen za izvođače koji redovito pripremaju ponude. Koristi cijene iz vaših prijašnjih troškovnika u Excelu i pokazuje za koje stavke još treba provjeriti cijene prije slanja ponude.",
   "hero.proof.meta": "primjer troškovnika · 87 % pouzdanosti",
-  "homefaq.eyebrow": "FAQ",
-  "homefaq.h2": "Pitanja koja timovi najprije postave",
+  "homefaq.eyebrow": "Česta pitanja",
+  "homefaq.h2": "Što timovi prvo pitaju",
   "homefaq.items": [
     {
       "q": "Što je Gradvera?",
-      "a": "Gradvera je softver za građevinske kalkulacije. Uvozi vaše povijesne troškovnike iz Excela, povezuje stavke koje opisuju isti rad i na temelju te povijesti predlaže cijene, označava stavke koje treba cjenovno provjeriti te na jednom mjestu okuplja upite i ponude podizvođača."
+      "a": "Gradvera je softver za građevinske kalkulacije. Uvozi prijašnje troškovnike iz Excela i povezuje stavke koje opisuju iste radove. Na temelju tih podataka predlaže cijene i označava stavke čije cijene treba provjeriti. Na jednom mjestu čuva upite podizvođačima i njihove ponude."
     },
     {
       "q": "Kome je Gradvera namijenjena?",
-      "a": "Kalkulantima, voditeljima kalkulacija i komercijalnim voditeljima u građevinskim tvrtkama koji redovito pripremaju ponude na temelju troškovnika. Najviše koristi donosi tvrtkama koje već imaju arhivu dovršenih projekata iz koje mogu crpiti cijene."
+      "a": "Gradvera je namijenjena kalkulantima, voditeljima kalkulacija i voditeljima komercijale u građevinskim tvrtkama koje redovito pripremaju ponude prema troškovnicima. Najkorisnija je tvrtkama koje se mogu osloniti na cijene iz arhive dovršenih projekata."
     },
     {
       "q": "Što nam je potrebno za početak?",
-      "a": "Povijesni troškovnici u Excelu. Oko 100 dokumenata dovoljno je za korisnu bazu znanja, a ne moraju biti iz iste vrste projekata. PDF i skenirani dokumenti danas nisu podržani."
+      "a": "Trebaju vam prijašnji troškovnici u Excelu. Oko 100 dokumenata dobra je polazna točka, a projekti mogu biti različitih vrsta. Gradvera trenutačno ne podržava PDF ni skenirane dokumente."
     },
     {
-      "q": "Možemo li je prvo vidjeti na vlastitim podacima?",
-      "a": "Prvi je korak 30-minutna vođena prezentacija na oglednim podacima. Zatim pod NDA-om možemo pripremiti okvirni pregled na do 20 vaših troškovnika u Excelu. Slijedi godišnje uvođenje s 14-dnevnim razdobljem prihvaćanja."
+      "q": "Možemo li najprije vidjeti kako Gradvera radi s našim podacima?",
+      "a": "Počinjemo 30-minutnom vođenom prezentacijom na oglednim podacima. Uz NDA zatim možemo pripremiti okvirni prikaz na temelju najviše 20 vaših troškovnika u Excelu. Uvođenje nakon sklapanja godišnjeg ugovora uključuje 14-dnevno razdoblje prihvaćanja."
     },
     {
       "q": "Kako su zaštićeni naši podaci?",
-      "a": "Svaka tvrtka radi u vlastitom odvojenom okruženju. Vaši se podaci nikada ne dijele s drugim tvrtkama i obrađuju se u EU-u u skladu s GDPR-om. Prije pregleda možemo potpisati NDA."
+      "a": "Svaka tvrtka ima zasebno okruženje. Vaše podatke obrađujemo u EU-u u skladu s GDPR-om i nikada ih ne dijelimo s drugim tvrtkama. Prije prikaza s vašim podacima možemo potpisati NDA."
     }
   ],
   "nav.helps": "Kako Gradvera pomaže?",
@@ -608,19 +608,19 @@
   "seo.privacy.desc": "Kako Gradvera i DIGITAL SOLUTIONS postupaju s vašim podacima: ostaju vaši, ne dijele se između tvrtki i obrađuju se u skladu s GDPR-om.",
   "seo.privacy.title": "Pravila privatnosti — Gradvera",
   "who.eyebrow": "Kome je namijenjena",
-  "who.h2": "Za timove koji često pripremaju ponude i povijest čuvaju u",
+  "who.h2": "Za timove koji redovito pripremaju ponude i čuvaju troškovnike u",
   "who.h2em": "Excelu",
-  "who.p": "Gradvera je namijenjena građevinskim tvrtkama koje redovito sudjeluju na natječajima i pripremaju ponude te imaju arhivu prijašnjih troškovnika. Kalkulantima, voditeljima kalkulacija, komercijalnim voditeljima i direktorima pomaže nove radove vrednovati na temelju onoga što tvrtka već zna.",
+  "who.p": "Gradvera je namijenjena građevinskim tvrtkama koje redovito pripremaju ponude za natječaje i druge poslove te čuvaju prijašnje troškovnike. Kalkulantima, voditeljima kalkulacija, voditeljima komercijale i direktorima pomaže da odrede cijene novih radova na temelju podataka iz prethodnih projekata.",
   "who.fit.title": "Odgovara vam ako",
   "who.fit.items": [
-    "redovito pripremate ponude, natječajne ponude ili procjene troškova",
-    "povijesne troškovnike čuvate uglavnom u Excelu",
-    "imate oko 100 ili više prijašnjih troškovnika na kojima možete graditi"
+    "redovito pripremate ponude ili izrađujete procjene troškova",
+    "većinu prijašnjih troškovnika čuvate u Excelu",
+    "se možete osloniti na oko 100 prijašnjih troškovnika ili više"
   ],
   "who.notfit.title": "Vjerojatno nije pravi izbor ako",
   "who.notfit.items": [
     "troškovnike izrađujete samo povremeno",
-    "prijašnje troškovnike imate samo u PDF-u ili skenirane — podržani ulaz danas su troškovnici u Excelu",
+    "prijašnje troškovnike imate samo u PDF-u ili kao skenirane dokumente. Gradvera podržava samo Excel.",
     "tražite gotov predložak, kalkulator troškova ili trenutačnu registraciju"
   ],
   "works.eyebrow": "Kako Gradvera funkcionira",
