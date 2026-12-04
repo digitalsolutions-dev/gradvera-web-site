@@ -14,7 +14,9 @@ import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600
 import plexSansExt500 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-500-normal.woff2?url';
 import plexSansExt600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-600-normal.woff2?url';
 // Site stylesheets — imported (not linked from public/) so Vite bundles,
-// minifies, and fingerprints them for immutable caching. IMPORT ORDER IS THE
+// minifies, and fingerprints them for immutable caching (Vercel only sends the
+// immutable header because scripts/patch-vercel-redirects.mjs moves the /_astro
+// cache rule ahead of the filesystem handler). IMPORT ORDER IS THE
 // CASCADE: tokens -> site -> cap1 -> cap -> site-polish (the corrections layer
 // must load last so its overrides win).
 import '../styles/gradvera-tokens.css';

@@ -4,6 +4,8 @@ import {
   localizePath,
   alternates,
   absoluteUrl,
+  ldId,
+  organizationRef,
   useTranslations,
   LOCALE_META,
   type Locale,
@@ -68,6 +70,7 @@ const ogAltLocales = altLocales.map((l) => LOCALE_META[l].ogLocale);
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ldId('organization', site),
   name: COMPANY.legalName,
   alternateName: COMPANY.brand,
   brand: { '@type': 'Brand', name: COMPANY.brand },
@@ -86,10 +89,11 @@ const organizationLd = {
 const webSiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': ldId('website', site),
   name: COMPANY.brand,
   url: siteOrigin,
   inLanguage: LOCALE_META[lang].htmlLang,
-  publisher: { '@type': 'Organization', name: COMPANY.legalName },
+  publisher: organizationRef(site),
 };
 
 const structuredData = [organizationLd, webSiteLd, ...jsonLd];

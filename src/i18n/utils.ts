@@ -150,6 +150,39 @@ export function absoluteUrl(path: string, siteOrigin: string | URL | undefined):
   return origin + (path.startsWith('/') ? path : '/' + path);
 }
 
+/** Stable JSON-LD node id (`<origin>/#<node>`) so nodes on a page link to each other. */
+export function ldId(node: 'organization' | 'website' | 'software', siteOrigin: string | URL | undefined): string {
+  return absoluteUrl('/#' + node, siteOrigin);
+}
+
+/** Reference to SEO.astro's Organization node: `@id` plus `@type` + `name` for consumers that don't resolve ids. */
+export function organizationRef(siteOrigin: string | URL | undefined) {
+  return { '@type': 'Organization', '@id': ldId('organization', siteOrigin), name: COMPANY.legalName };
+}
+
+/**
+ * The single SoftwareApplication node (one `@id` site-wide), shared by the three
+ * homepages and the EN landing page. `url` is the locale's homepage; only the
+ * landing page passes `featureList`. No offers/aggregateRating: there is no
+ * public price and no reviews, and inventing either would be a claims violation.
+ */
+export function softwareAppLd(lang: Locale, siteOrigin: string | URL | undefined, featureList?: string) {
+  const t = useTranslations(lang);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': ldId('software', siteOrigin),
+    name: COMPANY.brand,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: t('seo.home.desc'),
+    provider: organizationRef(siteOrigin),
+    inLanguage: lang,
+    url: absoluteUrl(localizePath('/', lang), siteOrigin),
+    ...(featureList === undefined ? {} : { featureList }),
+  };
+}
+
 /**
  * Article JSON-LD for a guide-cluster page. Headline is the page's own H1
  * (native copy); dates come from GUIDE_DATES (hand-maintained). Shared by all
@@ -174,8 +207,8 @@ export function guideArticleLd(
     image: absoluteUrl(ogImage, siteOrigin),
     datePublished: GUIDE_DATES.published,
     dateModified: GUIDE_DATES.modified,
-    author: { '@type': 'Organization', name: COMPANY.legalName },
-    publisher: { '@type': 'Organization', name: COMPANY.legalName },
+    author: organizationRef(siteOrigin),
+    publisher: organizationRef(siteOrigin),
     mainEntityOfPage: url,
   };
 }
