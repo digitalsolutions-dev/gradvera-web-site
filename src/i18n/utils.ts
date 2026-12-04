@@ -184,6 +184,22 @@ export function softwareAppLd(lang: Locale, siteOrigin: string | URL | undefined
 }
 
 /**
+ * FAQPage JSON-LD built from the same `{ q, a }` items the page renders, so the
+ * structured data can never drift from the visible FAQ. Used by the homepages.
+ */
+export function faqPageLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+/**
  * Article JSON-LD for a guide-cluster page. Headline is the page's own H1
  * (native copy); dates come from GUIDE_DATES (hand-maintained). Shared by all
  * six guide pages; the returned node is passed through the page's `jsonLd` prop

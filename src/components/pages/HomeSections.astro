@@ -2,6 +2,7 @@
 import { type Locale } from '../../i18n/utils';
 import Hero from '../sections/Hero.astro';
 import Problem from '../sections/Problem.astro';
+import WhoFor from '../sections/WhoFor.astro';
 import HelpsIntro from '../sections/HelpsIntro.astro';
 import Capability1 from '../sections/Capability1.astro';
 import Capability2 from '../sections/Capability2.astro';
@@ -10,6 +11,7 @@ import Capability4 from '../sections/Capability4.astro';
 import Cta1 from '../sections/Cta1.astro';
 import HowItWorks from '../sections/HowItWorks.astro';
 import Outcomes from '../sections/Outcomes.astro';
+import HomeFaq from '../sections/HomeFaq.astro';
 import Cta2 from '../sections/Cta2.astro';
 
 interface Props { lang: Locale }
@@ -17,6 +19,7 @@ const { lang } = Astro.props;
 ---
 <Hero lang={lang} />
 <Problem lang={lang} />
+<WhoFor lang={lang} />
 <HelpsIntro lang={lang} />
 <Capability1 lang={lang} />
 <Capability2 lang={lang} />
@@ -25,4 +28,5 @@ const { lang } = Astro.props;
 <Cta1 lang={lang} />
 <HowItWorks lang={lang} />
 <Outcomes lang={lang} />
+<HomeFaq lang={lang} />
 <Cta2 lang={lang} />

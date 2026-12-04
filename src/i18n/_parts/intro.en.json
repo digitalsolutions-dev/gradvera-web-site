@@ -2,7 +2,7 @@
   "hero.eyebrow": "Built for construction cost estimating teams",
   "hero.h1l1": "You've priced similar work before.",
   "hero.h1l2": "Why does estimating still take so much time?",
-  "hero.lede": "Every offer involves costs, subcontractors, and deadlines. Turning them into a reliable price takes time.",
+  "hero.lede": "Gradvera is construction cost estimating software for contractors who bid regularly. It reuses the prices in your past Excel bills of quantities and shows which items still need a pricing review before the offer goes out.",
   "hero.cta": "See how Gradvera simplifies estimating",
   "hero.blueprintAlt": "Wireframe blueprint of a building being estimated by Gradvera",
   "hero.scrollCue": "Scroll",
@@ -36,6 +36,23 @@
     "Hours lost chasing data instead of preparing offers",
     "When estimators leave, their pricing knowledge leaves too",
     "Risks in active offers that nobody had time to catch"
+  ],
+
+  "who.eyebrow": "Who it is for",
+  "who.h2": "For teams that bid often and keep their history in",
+  "who.h2em": "Excel",
+  "who.p": "Gradvera is built for construction companies with recurring tender and bid work and an archive of past estimates. It helps estimators, heads of estimating, commercial managers and directors price new work from what the company already knows.",
+  "who.fit.title": "A good fit",
+  "who.fit.items": [
+    "You price tenders, bids or cost estimates regularly",
+    "Your past bills of quantities are kept mainly in Excel",
+    "You have around 100 or more past estimates to build on"
+  ],
+  "who.notfit.title": "Probably not a fit",
+  "who.notfit.items": [
+    "You estimate only occasionally",
+    "Your past estimates exist only as PDFs or scans — Excel is the supported input today",
+    "You want a ready-made template, a cost calculator or an instant sign-up"
   ],
 
   "helps.eyebrow": "How Gradvera helps",

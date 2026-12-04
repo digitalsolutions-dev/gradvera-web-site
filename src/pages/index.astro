@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeSections from '../components/pages/HomeSections.astro';
-import { useTranslations, softwareAppLd } from '../i18n/utils';
+import { useTranslations, softwareAppLd, faqPageLd } from '../i18n/utils';
 
 const lang = 'en';
 const t = useTranslations(lang);
 
-const jsonLd = [softwareAppLd(lang, Astro.site)];
+const jsonLd = [softwareAppLd(lang, Astro.site), faqPageLd(t('homefaq.items'))];
 ---
 <BaseLayout lang={lang} path="/" title={t('seo.home.title')} description={t('seo.home.desc')} jsonLd={jsonLd}>
   <HomeSections lang={lang} />

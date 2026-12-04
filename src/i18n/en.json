@@ -467,8 +467,32 @@
   "hero.hud.confidence": "{pct}% confidence",
   "hero.hud.label": "Gradvera · sample estimate",
   "hero.hud.ready": "Estimate ready",
-  "hero.lede": "Every offer involves costs, subcontractors, and deadlines. Turning them into a reliable price takes time.",
+  "hero.lede": "Gradvera is construction cost estimating software for contractors who bid regularly. It reuses the prices in your past Excel bills of quantities and shows which items still need a pricing review before the offer goes out.",
   "hero.proof.meta": "sample estimate · 87% confidence",
+  "homefaq.eyebrow": "FAQ",
+  "homefaq.h2": "Questions teams ask first",
+  "homefaq.items": [
+    {
+      "q": "What is Gradvera?",
+      "a": "Gradvera is construction cost estimating software. It imports your past bills of quantities from Excel, connects line items that describe the same work, and uses that history to suggest prices, flag items that need a pricing review and keep subcontractor requests and quotations in one place."
+    },
+    {
+      "q": "Who is Gradvera for?",
+      "a": "Estimators, heads of estimating and commercial managers at construction companies who price offers from bills of quantities regularly. It gives most where a company already has an archive of completed projects to draw prices from."
+    },
+    {
+      "q": "What do we need to get started?",
+      "a": "Your past bills of quantities as Excel files. About 100 documents give a useful knowledge base, and they do not have to come from one project type. PDF and scanned documents are not supported today."
+    },
+    {
+      "q": "Can we see it on our own data first?",
+      "a": "The first step is a 30-minute guided demo on sample data. After that, under an NDA, we can prepare an indicative preview on up to 20 of your Excel bills of quantities. Full onboarding follows an annual agreement and includes a 14-day acceptance period."
+    },
+    {
+      "q": "How is our data protected?",
+      "a": "Each company runs in its own tenant. Your data is never shared with other companies and is processed in the EU under the GDPR. An NDA is available before any preview."
+    }
+  ],
   "nav.helps": "How Gradvera helps?",
   "nav.home": "Home",
   "nav.outcomes": "Your business outcomes",
@@ -583,6 +607,22 @@
   "seo.ogAlt": "Gradvera — Construction estimating software",
   "seo.privacy.desc": "How Gradvera and DIGITAL SOLUTIONS handle your data. Your company's data stays yours, is never shared across companies, and is processed GDPR-compliantly.",
   "seo.privacy.title": "Privacy policy — Gradvera",
+  "who.eyebrow": "Who it is for",
+  "who.h2": "For teams that bid often and keep their history in",
+  "who.h2em": "Excel",
+  "who.p": "Gradvera is built for construction companies with recurring tender and bid work and an archive of past estimates. It helps estimators, heads of estimating, commercial managers and directors price new work from what the company already knows.",
+  "who.fit.title": "A good fit",
+  "who.fit.items": [
+    "You price tenders, bids or cost estimates regularly",
+    "Your past bills of quantities are kept mainly in Excel",
+    "You have around 100 or more past estimates to build on"
+  ],
+  "who.notfit.title": "Probably not a fit",
+  "who.notfit.items": [
+    "You estimate only occasionally",
+    "Your past estimates exist only as PDFs or scans — Excel is the supported input today",
+    "You want a ready-made template, a cost calculator or an instant sign-up"
+  ],
   "works.eyebrow": "How Gradvera works",
   "works.h2": "Built on your company's own experience",
   "works.ra1k": "Previous",
