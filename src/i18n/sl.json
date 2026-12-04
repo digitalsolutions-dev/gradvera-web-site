@@ -467,8 +467,32 @@
   "hero.hud.confidence": "zanesljivost: {pct} %",
   "hero.hud.label": "Gradvera · vzorčna kalkulacija",
   "hero.hud.ready": "Kalkulacija pripravljena",
-  "hero.lede": "Vsaka ponudba vključuje stroške, podizvajalce in roke. Da vse to pretvorite v zanesljivo ceno, potrebujete čas.",
+  "hero.lede": "Gradvera je programska oprema za gradbene kalkulacije, namenjena izvajalcem, ki redno pripravljajo ponudbe. Uporabi cene iz vaših preteklih popisov del v Excelu in pokaže, katere postavke je treba pred oddajo ponudbe še cenovno pregledati.",
   "hero.proof.meta": "vzorčna kalkulacija · zanesljivost: 87 %",
+  "homefaq.eyebrow": "FAQ",
+  "homefaq.h2": "Vprašanja, ki jih ekipe zastavijo najprej",
+  "homefaq.items": [
+    {
+      "q": "Kaj je Gradvera?",
+      "a": "Gradvera je programska oprema za gradbene kalkulacije. Uvozi vaše pretekle popise del iz Excela, poveže postavke, ki opisujejo isto delo, in na podlagi te zgodovine predlaga cene, označi postavke, ki jih je treba cenovno pregledati, ter na enem mestu zbere povpraševanja in ponudbe podizvajalcev."
+    },
+    {
+      "q": "Za koga je Gradvera namenjena?",
+      "a": "Gradvera je namenjena kalkulantom, vodjem kalkulacij in komercialnim vodjem v gradbenih podjetjih, ki redno pripravljajo ponudbe na podlagi popisov del. Največ koristi prinese podjetjem z arhivom zaključenih projektov, iz katerega lahko črpajo pretekle cene."
+    },
+    {
+      "q": "Kaj potrebujemo za začetek?",
+      "a": "Pretekle popise del v Excelu. Približno 100 dokumentov zadostuje za uporabno bazo znanja, pri čemer ni treba, da so vsi iz iste vrste projektov. PDF-ji in skenirani dokumenti danes niso podprti."
+    },
+    {
+      "q": "Ali jo lahko najprej vidimo na svojih podatkih?",
+      "a": "Prvi korak je 30-minutna vodena predstavitev na vzorčnih podatkih. Nato lahko pod NDA pripravimo okvirni predogled na do 20 vaših popisih del v Excelu. Sledi letna uvedba s 14-dnevnim prevzemnim obdobjem."
+    },
+    {
+      "q": "Kako so zaščiteni naši podatki?",
+      "a": "Vsako podjetje deluje v svojem ločenem okolju. Vaših podatkov nikoli ne delimo z drugimi podjetji, obdelujemo pa jih v EU v skladu z GDPR. Pred predogledom lahko sklenemo NDA."
+    }
+  ],
   "nav.helps": "Kako Gradvera pomaga",
   "nav.home": "Domov",
   "nav.outcomes": "Vaši poslovni rezultati",
@@ -583,6 +607,22 @@
   "seo.ogAlt": "Gradvera — programska oprema za gradbeno ocenjevanje",
   "seo.privacy.desc": "Kako Gradvera in DIGITAL SOLUTIONS ravnata z vašimi podatki: ostanejo vaši, se ne delijo med podjetji in se obdelujejo skladno z GDPR.",
   "seo.privacy.title": "Politika zasebnosti — Gradvera",
+  "who.eyebrow": "Komu je namenjena",
+  "who.h2": "Za ekipe, ki pogosto pripravljajo ponudbe in hranijo zgodovino v",
+  "who.h2em": "Excelu",
+  "who.p": "Gradvera je namenjena gradbenim podjetjem, ki redno sodelujejo na razpisih in pripravljajo ponudbe ter imajo arhiv preteklih kalkulacij. Kalkulantom, vodjem kalkulacij, komercialnim vodjem in direktorjem pomaga nova dela ovrednotiti na podlagi tega, kar podjetje že ve.",
+  "who.fit.title": "Primerna je, če",
+  "who.fit.items": [
+    "redno pripravljate ponudbe, razpisne ponudbe ali kalkulacije stroškov",
+    "pretekle popise del hranite pretežno v Excelu",
+    "imate približno 100 ali več preteklih kalkulacij, na katerih lahko gradite"
+  ],
+  "who.notfit.title": "Verjetno ni prava izbira, če",
+  "who.notfit.items": [
+    "kalkulacije pripravljate le občasno",
+    "imate pretekle kalkulacije samo v PDF-jih ali skeniranih dokumentih — podprt vhod so danes popisi del v Excelu",
+    "iščete pripravljeno predlogo, kalkulator stroškov ali takojšnjo registracijo"
+  ],
   "works.eyebrow": "Kako Gradvera deluje",
   "works.h2": "Temelji na izkušnjah vašega podjetja",
   "works.ra1k": "Pretekle",

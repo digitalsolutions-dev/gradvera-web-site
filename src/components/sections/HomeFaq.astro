@@ -1,0 +1,56 @@
+---
+// Homepage FAQ. Same native <details> disclosure as the guide pages (.guide-faq) and
+// the landing page (.lp-faq), restated under .home-faq because those blocks only ship
+// on their own routes. Rows are numbered like the Problem section's log. The FAQPage
+// JSON-LD is built from the same `homefaq.items` by the homepages (faqPageLd).
+import { useTranslations, type Locale } from '../../i18n/utils';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items: { q: string; a: string }[] = t('homefaq.items');
+---
+<section class="home-faq" id="faq">
+  <div class="wrap home-faq-grid">
+    <div class="home-faq-head">
+      <p class="eyebrow">{t('homefaq.eyebrow')}</p>
+      <h2 class="h-section">{t('homefaq.h2')}</h2>
+    </div>
+    <div class="home-faq-list">
+      {items.map((it, i) => (
+        <details>
+          <summary><span class="hf-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="hf-q">{it.q}</span></summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Light surface: amber-toned text is Amber Ink (--brand-primary-soft-text), never --amber. */
+  .home-faq { background: var(--bg1); border-top: 1px solid var(--border2); padding: var(--sec) 0;
+    scroll-margin-top: 90px; }
+  .home-faq-grid { display: grid; gap: clamp(28px, 4vh, 46px); }
+  @media (min-width: 900px) {
+    .home-faq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); }
+  }
+  .home-faq .eyebrow { margin-bottom: 18px; color: var(--brand-primary-soft-text); }
+  .home-faq .h-section { color: var(--fg1); text-wrap: balance; }
+
+  .home-faq details { border-bottom: 1px solid var(--border2); }
+  .home-faq details:first-of-type { border-top: 1px solid var(--border2); }
+  .home-faq summary { display: grid; grid-template-columns: 28px 1fr auto; gap: 14px;
+    align-items: baseline; padding: 18px 0; cursor: pointer; list-style: none;
+    font-weight: 500; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.45; color: var(--fg1); }
+  .home-faq summary::-webkit-details-marker { display: none; }
+  .home-faq .hf-n { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em; color: var(--fg-label); }
+  .home-faq summary::after { content: '+'; color: var(--brand-primary-soft-text);
+    font: 500 1.1em/1 var(--font-mono); }
+  .home-faq details[open] summary::after { content: '−'; }
+  .home-faq summary:hover { color: var(--brand-primary-soft-text); }
+  /* Amber Ink ring: the global amber ring is under 3:1 against white. */
+  .home-faq summary:focus-visible { outline: 2px solid var(--brand-primary-soft-text);
+    outline-offset: 2px; border-radius: var(--radius-sm, 6px); }
+  .home-faq details p { margin: -4px 0 20px; padding: 0 34px 0 42px; max-width: 62ch;
+    font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; color: var(--fg2); text-wrap: pretty; }
+</style>
