@@ -1,24 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeSections from '../../components/pages/HomeSections.astro';
-import { useTranslations, localizePath, absoluteUrl } from '../../i18n/utils';
+import { useTranslations, softwareAppLd } from '../../i18n/utils';
 
 const lang = 'sl';
 const t = useTranslations(lang);
 
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Gradvera',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    description: t('seo.home.desc'),
-    provider: { '@type': 'Organization', name: 'DIGITAL SOLUTIONS d.o.o.' },
-    inLanguage: lang,
-    url: absoluteUrl(localizePath('/', lang), Astro.site),
-  },
-];
+const jsonLd = [softwareAppLd(lang, Astro.site)];
 ---
 <BaseLayout lang={lang} path="/" title={t('seo.home.title')} description={t('seo.home.desc')} jsonLd={jsonLd}>
   <HomeSections lang={lang} />

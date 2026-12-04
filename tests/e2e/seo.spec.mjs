@@ -2,7 +2,8 @@
 // the client-localized 404 page, per-locale OG images (content + the files
 // actually existing), hero font preloads (the URLs resolving AND matching the
 // bundled CSS so nothing double-downloads), the sitemap excluding the 404,
-// and the canonical host staying apex.
+// the canonical host staying apex and the JSON-LD entity graph (@id links, one
+// shared SoftwareApplication).
 import { test, expect } from '@playwright/test';
 import { gotoClean } from './helpers.mjs';
 
@@ -148,4 +149,72 @@ test('Organization JSON-LD names Gradvera as the DIGITAL SOLUTIONS brand', async
   expect(org, 'Organization JSON-LD present').toBeTruthy();
   expect(org.name).toBe('DIGITAL SOLUTIONS d.o.o.');
   expect(org.brand).toEqual({ '@type': 'Brand', name: 'Gradvera' });
+});
+
+/** Every JSON-LD block on a page, parsed. */
+async function ldBlocks(page, path) {
+  await page.goto(path, { waitUntil: 'load' });
+  return page.$$eval('script[type="application/ld+json"]', (els) => els.map((e) => JSON.parse(e.textContent || '{}')));
+}
+
+const ORG_ID = 'https://gradvera.com/#organization';
+const SOFTWARE_PAGES = [
+  { path: '/', url: 'https://gradvera.com/', lang: 'en' },
+  { path: '/sl/', url: 'https://gradvera.com/sl/', lang: 'sl' },
+  { path: '/hr/', url: 'https://gradvera.com/hr/', lang: 'hr' },
+  { path: '/construction-estimating-software/', url: 'https://gradvera.com/', lang: 'en', landing: true },
+];
+
+test.describe('JSON-LD entity graph: one shared SoftwareApplication, linked by @id', () => {
+  for (const { path, url, lang, landing } of SOFTWARE_PAGES) {
+    test(`${path} has exactly one SoftwareApplication with the shared @id, locale url/inLanguage/description`, async ({ page }) => {
+      let homeDesc;
+      if (landing) {
+        homeDesc = (await ldBlocks(page, '/')).find((b) => b['@type'] === 'SoftwareApplication')?.description;
+        expect(homeDesc, '/ SoftwareApplication description').toBeTruthy();
+      }
+      const blocks = await ldBlocks(page, path);
+      const apps = blocks.filter((b) => b['@type'] === 'SoftwareApplication');
+      expect(apps.length, 'exactly one SoftwareApplication').toBe(1);
+      const [app] = apps;
+      expect(app['@id']).toBe('https://gradvera.com/#software');
+      expect(app.url).toBe(url);
+      expect(app.inLanguage).toBe(lang);
+      if (landing) {
+        expect(app.description).toBe(homeDesc);
+        expect(typeof app.featureList, 'landing featureList is a string').toBe('string');
+        expect(app.featureList).toContain('Excel BoQ import');
+      } else {
+        expect(app.description).toBe(await page.locator('meta[name="description"]').getAttribute('content'));
+        expect(app.featureList, 'homepages emit no featureList').toBeUndefined();
+      }
+      expect(blocks.some((b) => '@graph' in b), 'no @graph wrapper').toBe(false);
+    });
+  }
+
+  test('/ Organization @id is referenced by WebSite.publisher and SoftwareApplication.provider', async ({ page }) => {
+    const blocks = await ldBlocks(page, '/');
+    expect(blocks.find((b) => b['@type'] === 'Organization')['@id']).toBe(ORG_ID);
+    const refs = [
+      blocks.find((b) => b['@type'] === 'WebSite').publisher,
+      blocks.find((b) => b['@type'] === 'SoftwareApplication').provider,
+    ];
+    for (const ref of refs) {
+      expect(ref['@id']).toBe(ORG_ID);
+      expect(ref.name).toBe('DIGITAL SOLUTIONS d.o.o.');
+    }
+  });
+
+  for (const path of ['/construction-cost-estimation/', '/sl/gradbene-kalkulacije/']) {
+    test(`${path} Article author + publisher reference the Organization @id`, async ({ page }) => {
+      const blocks = await ldBlocks(page, path);
+      expect(blocks.find((b) => b['@type'] === 'Organization')['@id']).toBe(ORG_ID);
+      const article = blocks.find((b) => b['@type'] === 'Article');
+      for (const ref of [article.author, article.publisher]) {
+        expect(ref['@id']).toBe(ORG_ID);
+        expect(ref.name).toBe('DIGITAL SOLUTIONS d.o.o.');
+      }
+      expect(blocks.some((b) => '@graph' in b), 'no @graph wrapper').toBe(false);
+    });
+  }
 });
