@@ -34,7 +34,7 @@ const items: { q: string; a: string }[] = t('homefaq.items');
   @media (min-width: 900px) {
     .home-faq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); }
   }
-  .home-faq .eyebrow { margin-bottom: 18px; color: var(--brand-primary-soft-text); }
+  .home-faq .eyebrow { margin-bottom: 18px; color: var(--fg-label); } /* Slate Label on light (DESIGN.md) */
   .home-faq .h-section { color: var(--fg1); text-wrap: balance; }
 
   .home-faq details { border-bottom: 1px solid var(--border2); }
@@ -44,13 +44,15 @@ const items: { q: string; a: string }[] = t('homefaq.items');
     font-weight: 500; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.45; color: var(--fg1); }
   .home-faq summary::-webkit-details-marker { display: none; }
   .home-faq .hf-n { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em; color: var(--fg-label); }
-  .home-faq summary::after { content: '+'; color: var(--brand-primary-soft-text);
+  /* Empty alt text: the marker is not read as part of the question. */
+  .home-faq summary::after { content: '+'; content: '+' / ''; color: var(--brand-primary-soft-text);
     font: 500 1.1em/1 var(--font-mono); }
-  .home-faq details[open] summary::after { content: '−'; }
+  .home-faq details[open] summary::after { content: '−'; content: '−' / ''; }
   .home-faq summary:hover { color: var(--brand-primary-soft-text); }
   /* Amber Ink ring: the global amber ring is under 3:1 against white. */
   .home-faq summary:focus-visible { outline: 2px solid var(--brand-primary-soft-text);
     outline-offset: 2px; border-radius: var(--radius-sm, 6px); }
   .home-faq details p { margin: -4px 0 20px; padding: 0 34px 0 42px; max-width: 62ch;
     font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; color: var(--fg2); text-wrap: pretty; }
+  @media (max-width: 899px) { .home-faq details p { padding-right: 0; } }
 </style>

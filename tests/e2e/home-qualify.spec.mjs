@@ -19,6 +19,7 @@ const PAGES = [
 
 const AMBER = 'rgb(232, 144, 28)'; // --amber: fails AA as text on white
 const AMBER_INK = 'rgb(122, 71, 8)'; // --brand-primary-soft-text
+const SLATE_LABEL = 'rgb(100, 116, 139)'; // --fg-label: eyebrows on light (DESIGN.md)
 
 test.use({ viewport: VIEWPORTS.desktop });
 
@@ -127,15 +128,23 @@ for (const { path, lang } of PAGES) {
         };
         return {
           highlight: c('section.who h2 .amber'),
+          marker: c('section.home-faq summary', '::after'),
           whoEyebrow: c('section.who .eyebrow'),
           faqEyebrow: c('section.home-faq .eyebrow'),
-          marker: c('section.home-faq summary', '::after'),
         };
       });
-      for (const [name, color] of Object.entries(colors)) {
-        expect(color, `${name} colour`).not.toBe(AMBER);
-        expect(color, `${name} colour`).toBe(AMBER_INK);
+      for (const name of ['highlight', 'marker']) {
+        expect(colors[name], `${name} colour`).not.toBe(AMBER);
+        expect(colors[name], `${name} colour`).toBe(AMBER_INK);
       }
+      // Eyebrows are Slate Label on light, so "Excel" stays the one amber highlight.
+      for (const name of ['whoEyebrow', 'faqEyebrow']) expect(colors[name], `${name} colour`).toBe(SLATE_LABEL);
+    });
+
+    test('fit lists keep list semantics (role="list")', async ({ page }) => {
+      await gotoClean(page, path);
+      await expect(page.locator('section.who ul.who-fit')).toHaveAttribute('role', 'list');
+      await expect(page.locator('section.who ul.who-notfit')).toHaveAttribute('role', 'list');
     });
 
     test('FAQ is keyboard-operable', async ({ page }) => {
@@ -145,10 +154,36 @@ for (const { path, lang } of PAGES) {
       await summary.focus();
       await page.keyboard.press('Enter');
       expect(await summary.evaluate((el) => el.parentElement.open)).toBe(true);
-      const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+      const outline = await page.evaluate(() => {
+        const cs = getComputedStyle(document.activeElement);
+        return { style: cs.outlineStyle, color: cs.outlineColor };
+      });
       expect(await summary.evaluate((el) => el === document.activeElement)).toBe(true);
-      expect(outline).not.toBe('none');
+      expect(outline.style).not.toBe('none');
+      expect(outline.color, 'focus ring is Amber Ink (>=3:1 on white)').toBe(AMBER_INK);
     });
+  });
+}
+
+// Desktop: a two-line row in one column must not push the other column's hairlines
+// out of step (subgrid rows shared across both lists).
+for (const path of ['/', '/sl/']) {
+  test(`${path} ledger rows line up across the two columns at 1280px`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await gotoClean(page, path);
+    const rows = await page.evaluate(() => {
+      const r = (sel) => [...document.querySelectorAll(sel)].map((el) => {
+        const b = el.getBoundingClientRect();
+        return { top: b.top, bottom: b.bottom };
+      });
+      return { fit: r('.who-fit li'), notFit: r('.who-notfit li') };
+    });
+    expect(rows.fit.length).toBe(3);
+    expect(rows.notFit.length).toBe(3);
+    for (let i = 0; i < 3; i++) {
+      expect(Math.abs(rows.fit[i].top - rows.notFit[i].top), `row ${i + 1} top`).toBeLessThanOrEqual(1);
+      expect(Math.abs(rows.fit[i].bottom - rows.notFit[i].bottom), `row ${i + 1} bottom`).toBeLessThanOrEqual(1);
+    }
   });
 }
 
