@@ -2,8 +2,10 @@
 // the client-localized 404 page, per-locale OG images (content + the files
 // actually existing), hero font preloads (the URLs resolving AND matching the
 // bundled CSS so nothing double-downloads), the sitemap excluding the 404,
-// the canonical host staying apex and the JSON-LD entity graph (@id links, one
-// shared SoftwareApplication).
+// the canonical host staying apex, the JSON-LD entity graph (@id links, one
+// shared SoftwareApplication) and the /_astro immutable cache route ordering.
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 import { gotoClean } from './helpers.mjs';
 
@@ -217,4 +219,18 @@ test.describe('JSON-LD entity graph: one shared SoftwareApplication, linked by @
       expect(blocks.some((b) => '@graph' in b), 'no @graph wrapper').toBe(false);
     });
   }
+});
+
+test('Vercel config: /_astro immutable cache route precedes the filesystem handle', () => {
+  const cfgPath = fileURLToPath(new URL('../../.vercel/output/config.json', import.meta.url));
+  expect(existsSync(cfgPath), 'vercel build output config missing').toBe(true);
+  const routes = JSON.parse(readFileSync(cfgPath, 'utf8')).routes || [];
+  const cacheIdx = routes.map((r, i) => (r.src === '^/_astro/(.*)$' ? i : -1)).filter((i) => i >= 0);
+  expect(cacheIdx.length, '/_astro cache route appears exactly once').toBe(1);
+  const route = routes[cacheIdx[0]];
+  expect(route.continue).toBe(true);
+  expect(route.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+  const fsIdx = routes.findIndex((r) => r.handle === 'filesystem');
+  expect(fsIdx, 'filesystem handle present').toBeGreaterThanOrEqual(0);
+  expect(cacheIdx[0], 'cache route must run before the filesystem handle').toBeLessThan(fsIdx);
 });

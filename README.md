@@ -35,7 +35,8 @@ npm install        # install dependencies
 npm run dev        # local dev server (http://localhost:4321)
 npm run build      # production build to dist/ + widens Vercel redirect matchers
                    # (scripts/patch-vercel-redirects.mjs — required for the SL/HR
-                   # legacy-slug 308s; Vercel runs this same script)
+                   # legacy-slug 308s and the /_astro immutable cache header;
+                   # Vercel runs this same script)
 npm run preview    # preview the production build locally
 npm run check      # astro check — type + content validation (run before pushing)
 ```
@@ -93,7 +94,8 @@ The design-origin stylesheets (`gradvera-tokens.css`, `site.css`,
 Claude Design project. They now live under `src/styles/` and `src/scripts/`
 (moved out of `public/assets/` so Astro/Vite bundles, minifies, and fingerprints
 them for immutable caching — one hashed `<link>`/`<script>` instead of six raw
-files). `site-polish.css` is the local corrections layer, imported **last** so
+files; Vercel serves them `max-age=0` unless the build's patch step moves the
+`/_astro/*` cache rule ahead of the filesystem handler). `site-polish.css` is the local corrections layer, imported **last** so
 its overrides win. `public/assets/` keeps only the SVG monograms. The canonical
 design markup lives in `.source/*.html` (staged, not served) and the components
 reproduce it exactly.
@@ -160,7 +162,8 @@ contract and the gtm-toolkit receiver spec: **`docs/lead-integration.md`**.
 public/assets/        SVG monograms (static images)
 public/og/            Open Graph images (EN + per-locale SL/HR SVG→PNG)
 scripts/             render-og.mjs — regenerates the OG PNGs from the SVGs
-                     patch-vercel-redirects.mjs — widens redirect matchers post-build
+                     patch-vercel-redirects.mjs — widens redirect matchers + moves the
+                     /_astro immutable cache rule ahead of the filesystem handler post-build
 src/
   styles/            Design-origin CSS (Vite-bundled): tokens, site, cap*, site-polish
   scripts/           site.js — interactions (Vite-bundled)
