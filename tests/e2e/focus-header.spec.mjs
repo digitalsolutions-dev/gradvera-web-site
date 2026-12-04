@@ -39,6 +39,7 @@ for (const { path, rows } of CASES) {
       };
     }, rows);
     expect(m.focused, 'Shift+Tab moved focus to the first row').toBe(true);
-    expect(m.rowTop, 'focused row starts below the fixed header').toBeGreaterThanOrEqual(m.headerBottom);
+    // +4px: the focus ring (2px outline + 2px offset) must clear the header too.
+    expect(m.rowTop, 'focused row and its ring start below the fixed header').toBeGreaterThanOrEqual(m.headerBottom + 4);
   });
 }

@@ -254,7 +254,10 @@ html {
    Focus Not Obscured). The header is 64–74px tall, and a control sitting under
    it still counts as "in view", so focusing it scrolled nothing and its focus
    ring stayed hidden. A scroll margin makes the browser bring it out. Only
-   focusable controls are listed, so where section anchors land is unchanged. */
+   focusable controls are listed, so where section anchors land is unchanged.
+   96px (same as #demo-form-col above): the form's chips carry the margin on a
+   1px radio input at the chip's vertical centre, ~22px below the chip's top, so
+   the value must clear the header plus that offset plus the focus ring. */
 :where(a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])) {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
