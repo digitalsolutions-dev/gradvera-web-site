@@ -26,6 +26,9 @@ npm-debug.log*
 # staged design source (not served)
 .source/
 
+# showcase screenshots (local only, not served)
+showcase-lovable/
+
 # impeccable — commit config.json + design.json, ignore machine-local cache/journals
 .impeccable/live/sessions/
 .impeccable/hook.cache.json
