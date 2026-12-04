@@ -1,6 +1,6 @@
 # Homepage qualification content — design
 
-Date: 2026-12-04 · Status: **proposed, awaiting owner approval** · Pages: `/`, `/sl/`, `/hr/`
+Date: 2026-12-04 · Status: **approved by the owner 2026-12-04** (copy + criteria, then visual direction) · Pages: `/`, `/sl/`, `/hr/`
 
 ## Intent
 
@@ -194,6 +194,46 @@ postave*.
 
 Deliberately absent: price, licence types, "free trial" wording, the sales
 language, the Netherlands, AI as a headline claim.
+
+## Visual direction (impeccable `shape`, confirmed by the owner 2026-12-04)
+
+Grounded in `PRODUCT.md`, `DESIGN.md` ("The Lit Blueprint") and the live homepage.
+Mode: Persuade. Established world — no new visual language.
+
+**Who it is for — a fit ledger, not cards.**
+- Light reading surface (`--bg1`), section padding `var(--sec)`.
+- Eyebrow + heading + paragraph, then two ruled columns side by side (stacked
+  below ~720px): "A good fit" and "Probably not a fit". Rows separated by 1px
+  hairlines (`--border2`), like line items in a bill of quantities. It mirrors
+  the Problem section above it (dark pair → light pair).
+- Column labels: uppercase IBM Plex Mono annotation (12px, 0.12–0.18em tracking).
+- Good-fit rows: full-strength text (`--fg1`) with a small amber-ink tick.
+  Not-fit rows: quieter text (`--fg2`) with a neutral slate dash. No red, no
+  crosses, no icons-in-circles.
+- Heading in sentence case; its last word ("Excel" / "Excelu") is the one
+  amber-ink highlight in this fold, using the same mechanism as the other
+  section headings (One Light Rule).
+- No cards, no shadows: the Outcomes section already owns the card grid and
+  `PRODUCT.md` lists repeated icon-card grids as an anti-reference.
+
+**FAQ.**
+- White surface (`--bg1`) with a top hairline, between the grey Outcomes
+  section and the dark final CTA.
+- Two columns from ~900px: eyebrow + heading on the left, the questions on the
+  right (max ~62ch answers); stacked on phones.
+- Rows are native `<details>` (keyboard-operable, no script), hairline-ruled,
+  numbered 01–05 in mono (echoing the Problem section's numbered rows), with
+  the `+` / `−` marker in amber ink — same behaviour as the guide pages.
+
+**Hard constraints.** Tokens only. Amber-toned text on light surfaces is Amber
+Ink (`#7A4708`, `--brand-primary-soft-text`), never `#E8901C`. Body text ≥4.5:1.
+Visible `:focus-visible` on every `<summary>`. No entrance animation; content
+visible by default. Headings and rows must hold in EN, SL and HR at 375px.
+
+**Measured before build (live site, new subtitle injected, 375×812):** primary
+CTA bottom edge at 585px (EN), 646px (SL), 678px (HR) — inside the first screen
+in all three. Known limit, accepted: on a 667px-tall phone the HR button's
+bottom edge sits ~11px below the fold.
 
 ## Structured data
 
