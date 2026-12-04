@@ -2,7 +2,9 @@
 // Astro strips trailing slashes from redirect keys and @astrojs/vercel compiles
 // `^/sl/book-a-demo$`, which misses the indexed trailing-slash URL. Rewrites
 // each such route to `^/sl/book-a-demo/?$`. Fails loudly if nothing matched so
-// a silent regression cannot ship.
+// a silent regression cannot ship. Also moves the `/_astro/*` immutable
+// cache-header route ahead of `{ handle: 'filesystem' }` (see below) — this
+// file owns asset caching too; do not delete it when the redirects go away.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const cfgPath = new URL('../.vercel/output/config.json', import.meta.url);

@@ -79,8 +79,9 @@ feeds the `astro check` gate.
 - `src/styles/` — design-origin CSS, imported in cascade order by
   `BaseLayout.astro` so Vite bundles + minifies + fingerprints them (immutable
   caching — served only because the build patch step moves the cache rule ahead
-  of Vercel's filesystem handler): `gradvera-tokens` (design tokens) → `site` → `cap1-screens` →
-  `cap-screens` → `site-polish` (the local corrections layer, must stay last).
+  of Vercel's filesystem handler): `gradvera-tokens` (design tokens) → `site` →
+  `cap1-screens` → `cap-screens` → `site-polish` (the local corrections layer,
+  must stay last).
   `src/scripts/site.js` + `attribution.js` — interactions, bundled the same way.
 - `public/assets/` — static images only (SVG monograms); `public/og/` — OG
   images, one per locale (`gradvera-og{,-sl,-hr}.png`), regenerated from the
@@ -119,8 +120,8 @@ Non-production deploys (Vercel Preview / staging) emit `noindex`.
 deploy. Vercel runs the package.json **`build` script** (`astro build` + the
 redirect patch script — verified live 2026-08-05; do not pin the dashboard
 build command to bare `astro build`, that would drop the SL/HR legacy-slug
-308s and the `/_astro/*` immutable cache header) but **not** `astro check`, so a type error passes the build and would
-ship silently.
+308s and the `/_astro/*` immutable cache header) but **not** `astro check`, so
+a type error passes the build and would ship silently.
 
 **CI (`.github/workflows/ci.yml`).** Two jobs run on every PR and on pushes to
 `main` / `staging`: **`astro check`** (the type-safety gate that closes the

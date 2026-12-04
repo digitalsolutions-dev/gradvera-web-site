@@ -184,8 +184,9 @@ test.describe('JSON-LD entity graph: one shared SoftwareApplication, linked by @
       expect(app.inLanguage).toBe(lang);
       if (landing) {
         expect(app.description).toBe(homeDesc);
-        expect(typeof app.featureList, 'landing featureList is a string').toBe('string');
-        expect(app.featureList).toContain('Excel BoQ import');
+        // The capability list itself (the visible "operational today" items), not a look-alike.
+        const en = JSON.parse(readFileSync(fileURLToPath(new URL('../../src/i18n/en.json', import.meta.url)), 'utf8'));
+        expect(app.featureList, 'landing featureList is the capability list').toBe(en['lp.caps.items'].join(', '));
       } else {
         expect(app.description).toBe(await page.locator('meta[name="description"]').getAttribute('content'));
         expect(app.featureList, 'homepages emit no featureList').toBeUndefined();
@@ -203,6 +204,7 @@ test.describe('JSON-LD entity graph: one shared SoftwareApplication, linked by @
     ];
     for (const ref of refs) {
       expect(ref['@id']).toBe(ORG_ID);
+      expect(ref['@type']).toBe('Organization');
       expect(ref.name).toBe('DIGITAL SOLUTIONS d.o.o.');
     }
   });
@@ -214,6 +216,7 @@ test.describe('JSON-LD entity graph: one shared SoftwareApplication, linked by @
       const article = blocks.find((b) => b['@type'] === 'Article');
       for (const ref of [article.author, article.publisher]) {
         expect(ref['@id']).toBe(ORG_ID);
+        expect(ref['@type']).toBe('Organization');
         expect(ref.name).toBe('DIGITAL SOLUTIONS d.o.o.');
       }
       expect(blocks.some((b) => '@graph' in b), 'no @graph wrapper').toBe(false);
