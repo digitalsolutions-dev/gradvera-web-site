@@ -23,7 +23,9 @@ to Vercel. Production domain: `gradvera.com`.
 - `npm run dev` — dev server (`astro dev`)
 - `npm run build` — production build (`astro build` + `scripts/patch-vercel-redirects.mjs`,
   which widens the emitted redirect matchers to accept trailing slashes — the
-  legacy SL/HR slug 308s depend on it)
+  legacy SL/HR slug 308s depend on it — and moves the `/_astro/*` immutable
+  cache rule ahead of the filesystem handler; without that Vercel serves hashed
+  assets `max-age=0`)
 - `npm run preview` — serve the build locally
 - `npm run check` — `astro check` (type + `.astro` template diagnostics)
 - `npm run test:unit` — Vitest unit tests for the pure modules in `src/lib/`
@@ -76,8 +78,10 @@ feeds the `astro check` gate.
   Marketing copy lives in `src/i18n/*.json`, not here.
 - `src/styles/` — design-origin CSS, imported in cascade order by
   `BaseLayout.astro` so Vite bundles + minifies + fingerprints them (immutable
-  caching): `gradvera-tokens` (design tokens) → `site` → `cap1-screens` →
-  `cap-screens` → `site-polish` (the local corrections layer, must stay last).
+  caching — served only because the build patch step moves the cache rule ahead
+  of Vercel's filesystem handler): `gradvera-tokens` (design tokens) → `site` →
+  `cap1-screens` → `cap-screens` → `site-polish` (the local corrections layer,
+  must stay last).
   `src/scripts/site.js` + `attribution.js` — interactions, bundled the same way.
 - `public/assets/` — static images only (SVG monograms); `public/og/` — OG
   images, one per locale (`gradvera-og{,-sl,-hr}.png`), regenerated from the
@@ -116,8 +120,8 @@ Non-production deploys (Vercel Preview / staging) emit `noindex`.
 deploy. Vercel runs the package.json **`build` script** (`astro build` + the
 redirect patch script — verified live 2026-08-05; do not pin the dashboard
 build command to bare `astro build`, that would drop the SL/HR legacy-slug
-308s) but **not** `astro check`, so a type error passes the build and would
-ship silently.
+308s and the `/_astro/*` immutable cache header) but **not** `astro check`, so
+a type error passes the build and would ship silently.
 
 **CI (`.github/workflows/ci.yml`).** Two jobs run on every PR and on pushes to
 `main` / `staging`: **`astro check`** (the type-safety gate that closes the

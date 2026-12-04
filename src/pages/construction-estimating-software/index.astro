@@ -4,8 +4,7 @@
 // hreflang emits en + x-default only and the language switcher sends SL/HR to
 // their home pages instead of a 404.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { useTranslations, absoluteUrl, type Locale } from '../../i18n/utils';
-import { COMPANY } from '../../consts';
+import { useTranslations, absoluteUrl, softwareAppLd, type Locale } from '../../i18n/utils';
 import LpHero from '../../components/landing/LpHero.astro';
 import LpWhoFor from '../../components/landing/LpWhoFor.astro';
 import LpPains from '../../components/landing/LpPains.astro';
@@ -25,23 +24,12 @@ const PATH = '/construction-estimating-software/';
 const url = absoluteUrl(PATH, site);
 
 // JSON-LD. Organization + WebSite come from SEO.astro (its subtree, sole
-// emitter); this page adds the three page-level nodes. SoftwareApplication
-// carries NO offers/aggregateRating — there is no public price and no reviews,
-// and inventing either would be a claims violation.
+// emitter); this page adds the three page-level nodes. SoftwareApplication is
+// the site-wide node shared with the homepages (softwareAppLd: same @id, url is
+// the EN homepage), plus this page's capability list as featureList.
 const faq: { q: string; a: string }[] = t('lp.faq.items');
 const capabilities: string[] = t('lp.caps.items');
-const softwareLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: COMPANY.brand,
-  url,
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  description: t('lp.seo.desc'),
-  inLanguage: 'en',
-  provider: { '@type': 'Organization', name: COMPANY.legalName, url: absoluteUrl('/', site) },
-  featureList: capabilities.join(', '),
-};
+const softwareLd = softwareAppLd(lang, site, capabilities.join(', '));
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
