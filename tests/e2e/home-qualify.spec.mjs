@@ -200,10 +200,6 @@ test('no English fallback in the new keys', () => {
   }
   for (const k of keys) {
     for (const lang of ['en', 'sl', 'hr']) expect(DICT[lang][k], `${lang} has ${k}`).toBeDefined();
-    if (k === 'homefaq.eyebrow') {
-      for (const lang of ['sl', 'hr']) expect(DICT[lang][k]).toBe('FAQ');
-      continue;
-    }
     const en = DICT.en[k];
     for (const lang of ['sl', 'hr']) {
       const v = DICT[lang][k];

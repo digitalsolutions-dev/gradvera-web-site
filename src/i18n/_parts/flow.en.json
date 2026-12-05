@@ -52,27 +52,27 @@
   "outcomes.p6": "See how each offer revision changed value, risk, and profitability.",
 
   "homefaq.eyebrow": "FAQ",
-  "homefaq.h2": "Questions teams ask first",
+  "homefaq.h2": "What teams ask first",
   "homefaq.items": [
     {
       "q": "What is Gradvera?",
-      "a": "Gradvera is construction cost estimating software. It imports your past bills of quantities from Excel, connects line items that describe the same work, and uses that history to suggest prices, flag items that need a pricing review and keep subcontractor requests and quotations in one place."
+      "a": "Gradvera is construction cost estimating software. It imports past bills of quantities from Excel and matches items that describe the same work. It uses those matches to suggest prices and flag items for review. It also keeps requests to subcontractors and their quotations in one place."
     },
     {
       "q": "Who is Gradvera for?",
-      "a": "Estimators, heads of estimating and commercial managers at construction companies who price offers from bills of quantities regularly. It gives most where a company already has an archive of completed projects to draw prices from."
+      "a": "Gradvera is for estimators, heads of estimating and commercial managers at construction companies that regularly prepare bids from bills of quantities. It's most useful if you already have an archive of completed projects with prices you can draw on."
     },
     {
       "q": "What do we need to get started?",
-      "a": "Your past bills of quantities as Excel files. About 100 documents give a useful knowledge base, and they do not have to come from one project type. PDF and scanned documents are not supported today."
+      "a": "You need past bills of quantities in Excel. About 100 documents make a useful starting point, and they can cover different types of projects. Gradvera does not currently accept PDFs or scans."
     },
     {
-      "q": "Can we see it on our own data first?",
-      "a": "The first step is a 30-minute guided demo on sample data. After that, under an NDA, we can prepare an indicative preview on up to 20 of your Excel bills of quantities. Full onboarding follows an annual agreement and includes a 14-day acceptance period."
+      "q": "Can we see how Gradvera works with our own data first?",
+      "a": "We start with a 30-minute guided demo using sample data. After that, under an NDA, we can prepare an indicative preview based on up to 20 of your bills of quantities in Excel. Full onboarding starts once an annual agreement is in place and includes a 14-day acceptance period."
     },
     {
       "q": "How is our data protected?",
-      "a": "Each company runs in its own tenant. Your data is never shared with other companies and is processed in the EU under the GDPR. An NDA is available before any preview."
+      "a": "Each company has a separate environment. We process your data in the EU in accordance with the GDPR and never share it with other companies. We can sign an NDA before any preview."
     }
   ],
 
