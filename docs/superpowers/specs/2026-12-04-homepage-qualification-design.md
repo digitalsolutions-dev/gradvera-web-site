@@ -69,6 +69,10 @@ colour explicitly.
 
 ## Copy
 
+> **Superseded by the native pass (PR #98).** The strings below are the pre-review drafts,
+> kept as the record of what was approved for the build. The live wording is in
+> `src/i18n/{en,sl,hr}.json`.
+
 EN is final wording for approval. SL and HR are drafts built from wording
 already live on the site; **both need a native read before merge** (SL: owner;
 HR: proofreader).
