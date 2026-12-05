@@ -63,7 +63,7 @@ Status key: ✅ done (evidence linked) · 🟡 partly / pending a dependency · 
 | E landing page | #77 | 2026-08-19 | `/construction-estimating-software/`, EN-only route plumbing, internal links |
 | F readiness + doc v1.1 | this PR | — | this file, acquisition-model v1.1, spec alignment |
 | LP product-UI reproductions | #82 | 2026-08-21 | `ProductEvidence` → 4 coded app-window reproductions (was screenshots); model v1.2; honesty-framed |
-| Homepage qualification | PR #96, #98 | — | Homepage states product definition, fit and Excel-only input (model §7.1 items 5–6 applied to the homepages): hero subtitle = definition, `WhoFor` fit ledger, five-question `HomeFaq` + matching FAQPage JSON-LD, on `/`, `/sl/`, `/hr/`; `home-qualify.spec`. native pass of the EN/SL/HR strings applied in PR #98 |
+| Homepage qualification | PR #96, #98 | — | Homepage states product definition, fit and Excel-only input (model §7.1 items 5–6 applied to the homepages): hero subtitle = definition, `WhoFor` fit ledger, five-question `HomeFaq` + matching FAQPage JSON-LD, on `/`, `/sl/`, `/hr/`; `home-qualify.spec`. Native pass of the EN/SL/HR strings applied in PR #98 |
 
 ## Open decisions carried from the model (§18) — unchanged
 

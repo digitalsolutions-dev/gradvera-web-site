@@ -620,7 +620,7 @@
   "who.notfit.title": "Vjerojatno nije pravi izbor ako",
   "who.notfit.items": [
     "troškovnike izrađujete samo povremeno",
-    "prijašnje troškovnike imate samo u PDF-u ili kao skenirane dokumente. Gradvera podržava samo Excel.",
+    "prijašnje troškovnike imate samo u PDF-u ili kao skenirane dokumente. Gradvera trenutačno podržava samo Excel.",
     "tražite gotov predložak, kalkulator troškova ili trenutačnu registraciju"
   ],
   "works.eyebrow": "Kako Gradvera funkcionira",
